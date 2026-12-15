@@ -1,0 +1,89 @@
+{
+  "torch": "2.10.0+cpu",
+  "page_size": 16,
+  "kv_heads": 2,
+  "query_heads": 12,
+  "head_dim": 128,
+  "split_cap": 16,
+  "tile": 128,
+  "workloads": {
+    "mixed": {
+      "lengths": [
+        1,
+        17,
+        256,
+        4000
+      ],
+      "splits_per_request": [
+        1,
+        1,
+        2,
+        16
+      ],
+      "fixed_phase1_programs": 128,
+      "packed_phase1_programs": 40,
+      "fixed_partial_bytes": 399360,
+      "packed_partial_bytes": 124800,
+      "partial_reduction_pct": 68.75,
+      "task_and_offset_bytes": 260,
+      "cpu_max_abs_error": 3.5762786865234375e-07
+    },
+    "short": {
+      "lengths": [
+        15,
+        31,
+        63,
+        127
+      ],
+      "splits_per_request": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fixed_phase1_programs": 128,
+      "packed_phase1_programs": 8,
+      "fixed_partial_bytes": 399360,
+      "packed_partial_bytes": 24960,
+      "partial_reduction_pct": 93.75,
+      "task_and_offset_bytes": 68,
+      "cpu_max_abs_error": 3.5762786865234375e-07
+    },
+    "uniform": {
+      "lengths": [
+        2048,
+        2048,
+        2048,
+        2048
+      ],
+      "splits_per_request": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "fixed_phase1_programs": 128,
+      "packed_phase1_programs": 128,
+      "fixed_partial_bytes": 399360,
+      "packed_partial_bytes": 399360,
+      "partial_reduction_pct": 0.0,
+      "task_and_offset_bytes": 788,
+      "cpu_max_abs_error": 1.862645149230957e-07
+    },
+    "single": {
+      "lengths": [
+        4000
+      ],
+      "splits_per_request": [
+        16
+      ],
+      "fixed_phase1_programs": 32,
+      "packed_phase1_programs": 32,
+      "fixed_partial_bytes": 99840,
+      "packed_partial_bytes": 99840,
+      "partial_reduction_pct": 0.0,
+      "task_and_offset_bytes": 200,
+      "cpu_max_abs_error": 1.6391277313232422e-07
+    }
+  }
+}
